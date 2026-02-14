@@ -181,17 +181,6 @@ desktopMQ.addEventListener("change", () => {
 });
 
 
-function showView(name) {
-  viewConversor.hidden = name !== "conversor";
-  viewFracao.hidden = name !== "fracao";
-  viewDatas.hidden = name !== "datas";
-  viewSubtrair.hidden = name !== "subtrair";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  closeDrawer();
-}
-
-
 $$(".drawer__item[data-view]").forEach(btn => {
   btn.addEventListener("click", () => showView(btn.dataset.view));
 });
@@ -310,22 +299,40 @@ function renderFractions(total) {
   });
 }
 
+function formatDiasDecimal(n) {
+  const x = Number(n);
+  if (!Number.isFinite(x)) return "—";
+
+  // até 2 casas e remove zeros finais
+  let s = x.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+
+  // remove o zero à esquerda quando < 1 (0.80 -> .8)
+  if (s.startsWith("0.")) s = s.slice(1);
+
+  return `${s} dia${x === 1 ? "" : "s"}`;
+}
+
+
 function renderPercents(total) {
   percentGrid.innerHTML = "";
+  const T = clampInt(total);
+
   PERCENTS.forEach(p => {
-    const days = Math.floor((total * p) / 100);
+    const days = (T * p) / 100; // sem floor -> permite decimal
+
     const card = document.createElement("div");
     card.className = "pCard";
     card.innerHTML = `
       <div class="donut" style="--p:${p}">
         <div class="donutLabel">${p}%</div>
       </div>
-      <div class="pDays">${formatDias(days)}</div>
-      <div class="pTotal">de ${formatDias(total)}</div>
+      <div class="pDays">${formatDiasDecimal(days)}</div>
+      <div class="pTotal">de ${formatDias(T)}</div>
     `;
     percentGrid.appendChild(card);
   });
 }
+
 
 
 function calcFracPorcent() {
