@@ -65,13 +65,78 @@ backdrop.addEventListener("click", () => {
   if (!$("#calcModal").hidden) closeCalculator();
 });
 
+
+// No PC: clicar no input date abre o calendário (Chrome/Edge)
+const mqDesktopDate = window.matchMedia("(min-width: 900px)");
+
+document.querySelectorAll("input[type='date']").forEach((inp) => {
+  inp.addEventListener("click", () => {
+    if (!mqDesktopDate.matches) return;
+
+    // showPicker existe no Chrome/Edge
+    if (typeof inp.showPicker === "function") {
+      try { inp.showPicker(); } catch {}
+    }
+  });
+});
+
 // Troca de telas (views)
 const viewConversor = $("#view-conversor");
 const viewFracao = $("#view-fracao");
 const viewDatas = $("#view-datas");
 const viewSubtrair = $("#view-subtrair");
 
+// Desktop: reorganiza layout em 2 colunas (sem buraco)
+const mainEl = document.querySelector(".main");
 const desktopMQ = window.matchMedia("(min-width: 900px)");
+
+let deskWrap = null;
+let colLeft = null;
+let colRight = null;
+
+function applyDesktopColumns() {
+  if (!desktopMQ.matches) {
+    // volta ao layout normal (mobile)
+    if (deskWrap) {
+      // devolve as sections para o main na ordem original
+      mainEl.insertBefore(viewConversor, deskWrap);
+      mainEl.insertBefore(viewFracao, deskWrap);
+      mainEl.insertBefore(viewDatas, deskWrap);
+      mainEl.insertBefore(viewSubtrair, deskWrap);
+
+      deskWrap.remove();
+      deskWrap = null;
+      colLeft = null;
+      colRight = null;
+    }
+    return;
+  }
+
+  // cria a estrutura 2 colunas se ainda não existir
+  if (!deskWrap) {
+    deskWrap = document.createElement("div");
+    deskWrap.className = "deskCols";
+
+    colLeft = document.createElement("div");
+    colLeft.className = "deskCol deskCol--left";
+
+    colRight = document.createElement("div");
+    colRight.className = "deskCol deskCol--right";
+
+    deskWrap.appendChild(colLeft);
+    deskWrap.appendChild(colRight);
+    mainEl.appendChild(deskWrap);
+  }
+
+  // Coluna esquerda: Conversor -> Datas e dias -> Subtrair datas
+  colLeft.appendChild(viewConversor);
+  colLeft.appendChild(viewDatas);
+  colLeft.appendChild(viewSubtrair);
+
+  // Coluna direita: Fração e porcentagem
+  colRight.appendChild(viewFracao);
+}
+
 let currentView = "conversor";
 
 function applyViewMode() {
@@ -110,7 +175,10 @@ function showView(name) {
   }
 }
 
-desktopMQ.addEventListener("change", applyViewMode);
+desktopMQ.addEventListener("change", () => {
+    applyDesktopColumns();
+    applyViewMode();
+});
 
 
 function showView(name) {
@@ -579,6 +647,7 @@ document.querySelectorAll(".inputWrap--date input[type='date']").forEach((inp) =
 
 // ========= Inicialização =========
 closeCalculator();   // garante calculadora fechada ao iniciar
+applyDesktopColumns(); 
 closeDrawer();       // garante menu fechado ao iniciar
 showView("conversor");
 syncConvUI();

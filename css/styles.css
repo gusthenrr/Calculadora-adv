@@ -44,9 +44,9 @@ body{
   text-overflow:ellipsis;
 }
 .topbar__name{
-  font-weight:900;
-  letter-spacing:.3px;
-  font-size:1.22rem;   /* maior */
+  font-weight:400;
+  letter-spacing:.0.01em;
+  font-size:21px;   /* maior */
 }
 .topbar__sep{ opacity:.85; }
 .topbar__subtitle{
@@ -621,6 +621,21 @@ body{
 /* Responsive: melhora no PC */
 @media (min-width: 900px){
 
+      /* container 2 colunas independentes */
+  .deskCols{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    width: 100%;
+  }
+  .deskCol{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
       /* some com os botões de limpar (X) no PC */
   .clearBtn{ display:none !important; }
 
@@ -628,6 +643,31 @@ body{
   .input{ padding-left: 14px !important; }
   /* some com o placeholder fake dos inputs de data no PC */
   .inputWrap--date .datePlaceholder{ display:none !important; }
+
+  /* deixa o input de data bem legível no PC */
+  .input[type="date"]{
+    background:#fff !important;
+    color: var(--text) !important;
+    cursor: pointer;
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+
+  /* força cor dos campos internos do date no Chrome/Edge */
+  .input[type="date"]::-webkit-datetime-edit,
+  .input[type="date"]::-webkit-datetime-edit-text,
+  .input[type="date"]::-webkit-datetime-edit-month-field,
+  .input[type="date"]::-webkit-datetime-edit-day-field,
+  .input[type="date"]::-webkit-datetime-edit-year-field{
+    color: var(--text) !important;
+    opacity: 1 !important;
+  }
+
+  .input[type="date"]::-webkit-calendar-picker-indicator{
+    opacity: .9;
+    cursor: pointer;
+  }
+  
   /* No PC: sem hamburger e sem drawer */
   .icon-btn--hamburger{ display:none; }
   .drawer{ display:none; }
@@ -642,12 +682,11 @@ body{
 
   /* 4 telas juntas em grade 2x2 */
   .main{
-    padding: 0;
+    padding: 0 0 110px !important;
     margin: 0;
-    max-width: none;
+    display: block !important;
+    max-width: none !important;
 
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     align-items: start;
 
@@ -656,10 +695,12 @@ body{
   }
 
   /* posicionamento das 4 views */
-  #view-conversor{ grid-column: 1; }
-  #view-fracao{ grid-column: 2; }
-  #view-datas{ grid-column: 1; }
-  #view-subtrair{ grid-column: 2; }
+  #view-conversor,
+  #view-fracao,
+  #view-datas,
+  #view-subtrair{
+    grid-column: auto !important;
+  }
 
   /* no PC não queremos 4 FABs (um em cada tela) */
   .fabRow{ display:none; }
