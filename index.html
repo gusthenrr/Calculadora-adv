@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paiva | Cálculos de Execução Penal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar__title" aria-label="Título do sistema">
+      <span class="topbar__name">Paiva</span>
+      <span class="topbar__sep">|</span>
+      <span class="topbar__subtitle">Cálculos de Execução Penal</span>
+    </div>
+
+    <!-- Hamburger (aparece no mobile) -->
+    <button id="btnMenu" class="icon-btn icon-btn--hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span class="hamburger" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Backdrop (menu e calculadora) -->
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <div class="layout">
+    <!-- Drawer / Sidebar -->
+    <aside id="drawer" class="drawer" aria-label="Menu lateral" aria-hidden="true">
+      <div class="drawer__header">
+        <div class="drawer__brand">
+          <div class="drawer__brandTop">Paiva</div>
+          <div class="drawer__brandBottom">Calculadora Execução Penal</div>
+        </div>
+      </div>
+
+      <div class="drawer__content">
+        <div class="drawer__sectionTitle">
+          <span>Conversor</span>
+          <span class="drawer__icon" aria-hidden="true">⇄</span>
+        </div>
+
+        <button class="drawer__item" data-view="conversor">
+          <span class="drawer__bullet">–</span>
+          <span>Anos ↔ Dias</span>
+        </button>
+        <button class="drawer__item" data-view="fracao">
+          <span class="drawer__bullet">–</span>
+          <span>Fração/Porcent</span>
+        </button>
+
+        <div class="drawer__sectionTitle">
+          <span>Cálculos</span>
+          <span class="drawer__icon" aria-hidden="true">🧮</span>
+        </div>
+
+        <button class="drawer__item" data-view="datas">
+        <span class="drawer__bullet">–</span>
+        <span>Datas e dias</span>
+        </button>
+
+        <button class="drawer__item" data-view="subtrair">
+        <span class="drawer__bullet">–</span>
+        <span>Subtrair datas</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="main" role="main">
+      <!-- VIEW: Conversor -->
+      <section id="view-conversor" class="view">
+        <h1 class="pageTitle">Calculadora</h1>
+
+        <div class="card">
+          <div class="row row--wrap">
+            <div class="field">
+              <label class="label label--brand">Converter de:</label>
+              <select id="convMode" class="select">
+                <option value="ymd_to_days" selected>Anos para dias</option>
+                <option value="days_to_ymd">Dias para anos</option>
+              </select>
+            </div>
+
+            <div class="field field--grow">
+              <div id="convSubtitle" class="subtitle subtitle--underline">
+                Convertendo anos, meses e dias para dias
+              </div>
+            </div>
+          </div>
+
+          <!-- Inputs: Anos/Meses/Dias -->
+          <div id="group-ymd" class="grid3">
+            <div class="inputWrap">
+              <button class="clearBtn" type="button" data-clear="years" aria-label="Limpar anos" title="Limpar">×</button>
+              <input id="years" class="input" type="number" inputmode="numeric" min="0" placeholder="Anos" />
+            </div>
+
+            <div class="inputWrap">
+              <button class="clearBtn" type="button" data-clear="months" aria-label="Limpar meses" title="Limpar">×</button>
+              <input id="months" class="input" type="number" inputmode="numeric" min="0" placeholder="Meses" />
+            </div>
+
+            <div class="inputWrap">
+              <button class="clearBtn" type="button" data-clear="daysYMD" aria-label="Limpar dias" title="Limpar">×</button>
+              <input id="daysYMD" class="input" type="number" inputmode="numeric" min="0" placeholder="Dias" />
+            </div>
+          </div>
+
+          <!-- Inputs: Dias -->
+          <div id="group-days" class="grid1" hidden>
+            <div class="inputWrap">
+              <button class="clearBtn" type="button" data-clear="daysOnly" aria-label="Limpar dias" title="Limpar">×</button>
+              <input id="daysOnly" class="input" type="number" inputmode="numeric" min="0" placeholder="Dias" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="btnCalcConv" class="btn btn--brand" type="button">Calcular</button>
+            <button id="btnClearConv" class="btn btn--soft" type="button">Limpar</button>
+
+            <div class="result" aria-live="polite">
+                <span class="result__label">Resultado:</span>
+                <span id="convResult" class="result__value">—</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- Bolinha calculadora (não fixa: fica no fluxo da página) -->
+        <div class="fabRow">
+          <button id="btnOpenCalc" class="fab" type="button" data-open-calc aria-label="Abrir calculadora geral" title="Abrir calculadora">
+            <!-- ícone simples (inline) -->
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4H7zm2 7h2v2H9v-2zm4 0h2v2h-2v-2zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW: Fração / Porcentagem -->
+      <section id="view-fracao" class="view" hidden>
+        <h1 class="pageTitle">Fração e Porcentagem</h1>
+
+        <div class="card">
+          <div class="row row--wrap row--tight">
+            <div class="inputWrap inputWrap--wide">
+              <button class="clearBtn" type="button" data-clear="fracDays" aria-label="Limpar dias" title="Limpar">×</button>
+              <input id="fracDays" class="input" type="number" inputmode="numeric" min="0" placeholder="Dias (total)" />
+            </div>
+            <button id="btnCalcFrac" class="btn btn--brand" type="button">Calcular</button>
+          </div>
+
+          <div class="tabs">
+            <button class="tab tab--active" data-tab="fractions" type="button">Fração</button>
+            <button class="tab" data-tab="percent" type="button">Porcentagem</button>
+          </div>
+
+          <!-- Aba Frações -->
+          <div id="tab-fractions" class="tabPanel">
+            <div class="fractionsGrid" id="fractionsGrid"></div>
+          </div>
+
+          <!-- Aba Porcentagens -->
+          <div id="tab-percent" class="tabPanel" hidden>
+            <div class="percentGrid" id="percentGrid"></div>
+          </div>
+        </div>
+
+        <div class="fabRow">
+          <button id="btnOpenCalc2" class="fab" type="button" data-open-calc aria-label="Abrir calculadora geral" title="Abrir calculadora">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4H7zm2 7h2v2H9v-2zm4 0h2v2h-2v-2zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+      <!-- VIEW: Datas e dias -->
+<section id="view-datas" class="view" hidden>
+  <h1 class="pageTitle">Datas e dias</h1>
+
+  <div class="card">
+    <div id="datasSubtitle" class="subtitle subtitle--underline">
+      Somando dias de uma data
+    </div>
+
+    <div class="grid1">
+      <div class="inputWrap inputWrap--date">
+        <button class="clearBtn" type="button" data-clear="baseDate" aria-label="Limpar data" title="Limpar">×</button>
+        <input id="baseDate" class="input" type="date" />
+        <span class="datePlaceholder">Data</span>
+      </div>
+
+      <div class="inputWrap" style="margin-top:10px;">
+        <button class="clearBtn" type="button" data-clear="deltaDays" aria-label="Limpar dias" title="Limpar">×</button>
+        <input id="deltaDays" class="input" type="number" inputmode="numeric" min="0" placeholder="Dias" />
+      </div>
+    </div>
+
+    <div class="seg" aria-label="Escolha a operação" style="margin-top:12px;">
+      <button id="opAdd" class="segBtn segBtn--active" type="button">Somar +</button>
+      <button id="opSub" class="segBtn" type="button">Subtrair -</button>
+    </div>
+
+    <div class="actions">
+      <button id="btnCalcDates" class="btn btn--brand" type="button">Calcular</button>
+      <button id="btnClearDates" class="btn btn--soft" type="button">Limpar</button>
+
+      <div class="result" aria-live="polite">
+        <span class="result__label">Resultado:</span>
+        <span id="datesResult" class="result__value">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fabRow">
+    <button class="fab" type="button" data-open-calc aria-label="Abrir calculadora geral" title="Abrir calculadora">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4H7zm2 7h2v2H9v-2zm4 0h2v2h-2v-2zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- VIEW: Subtrair datas -->
+<section id="view-subtrair" class="view" hidden>
+  <h1 class="pageTitle">Subtrair Datas</h1>
+
+  <div class="card">
+    <div class="subtitle subtitle--underline">
+      Calcule a diferença entre duas datas
+    </div>
+
+    <div class="grid1">
+      <div class="inputWrap inputWrap--date">
+        <button class="clearBtn" type="button" data-clear="dateA" aria-label="Limpar data 1" title="Limpar">×</button>
+        <input id="dateA" class="input" type="date" />
+        <span class="datePlaceholder">Data 1</span>
+      </div>
+
+      <div class="inputWrap inputWrap--date" style="margin-top:10px;">
+        <button class="clearBtn" type="button" data-clear="dateB" aria-label="Limpar data 2" title="Limpar">×</button>
+        <input id="dateB" class="input" type="date" />
+        <span class="datePlaceholder">Data 2</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnCalcDiff" class="btn btn--brand" type="button">Calcular</button>
+      <button id="btnClearDiff" class="btn btn--soft" type="button">Limpar</button>
+
+      <div class="result" aria-live="polite">
+        <span class="result__label">Resultado:</span>
+        <span id="diffResult" class="result__value">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fabRow">
+    <button class="fab" type="button" data-open-calc aria-label="Abrir calculadora geral" title="Abrir calculadora">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4H7zm2 7h2v2H9v-2zm4 0h2v2h-2v-2zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+    </main>
+  </div>
+  <!-- FAB global (fixo) -->
+<button id="fabGlobal" class="fab" type="button" data-open-calc
+  aria-label="Abrir calculadora geral" title="Abrir calculadora">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4H7zm2 7h2v2H9v-2zm4 0h2v2h-2v-2zm-4 4h2v2H9v-2zm4 0h2v2h-2v-2z"/>
+  </svg>
+</button>
+
+  <!-- Modal Calculadora -->
+  <section id="calcModal" class="modal" aria-label="Calculadora geral" hidden>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-label="Calculadora">
+      <div class="modal__top">
+        <div class="calcDisplay" id="calcDisplay" aria-live="polite">0</div>
+        <button id="btnCloseCalc" class="icon-btn icon-btn--close" type="button" aria-label="Fechar calculadora">×</button>
+      </div>
+
+      <div class="calcGrid" aria-label="Teclado da calculadora">
+        <button class="calcBtn calcBtn--util" data-key="C" type="button">C</button>
+        <button class="calcBtn calcBtn--util" data-key="%" type="button">%</button>
+        <button class="calcBtn calcBtn--op" data-key="/" type="button">/</button>
+        <button class="calcBtn calcBtn--op" data-key="*" type="button">*</button>
+
+        <button class="calcBtn" data-key="7" type="button">7</button>
+        <button class="calcBtn" data-key="8" type="button">8</button>
+        <button class="calcBtn" data-key="9" type="button">9</button>
+        <button class="calcBtn calcBtn--op" data-key="-" type="button">-</button>
+
+        <button class="calcBtn" data-key="4" type="button">4</button>
+        <button class="calcBtn" data-key="5" type="button">5</button>
+        <button class="calcBtn" data-key="6" type="button">6</button>
+        <button class="calcBtn calcBtn--op" data-key="+" type="button">+</button>
+
+        <button class="calcBtn" data-key="1" type="button">1</button>
+        <button class="calcBtn" data-key="2" type="button">2</button>
+        <button class="calcBtn" data-key="3" type="button">3</button>
+        <button class="calcBtn calcBtn--eq" data-key="=" type="button">=</button>
+
+        <button class="calcBtn calcBtn--wide" data-key="0" type="button">0</button>
+        <button class="calcBtn" data-key="." type="button">.</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
